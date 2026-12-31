@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" data-theme="night">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Threat Boundary — ML Decision Surface &amp; ROC</title>
+  <meta name="description" content="Interactive ML decision boundary separating benign traffic from anomalous threat payloads." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="eyebrow">LAB-04 / SECURITY ML &amp; ROC</span>
+      <h1>Threat Boundary</h1>
+    </div>
+    <div class="actions">
+      <button id="themeBtn" type="button" class="btn">Day mode</button>
+    </div>
+  </header>
+
+  <main class="stage">
+    <canvas id="scene" aria-label="Interactive ML threat boundary visualization"></canvas>
+    <div class="hud">
+      <div class="stat"><span class="k">ROC AUC</span><span id="statAuc" class="v accent">0.940</span></div>
+      <div class="stat"><span class="k">FLAGGED</span><span id="statFlag" class="v">0</span></div>
+      <div class="stat"><span class="k">PRECISION</span><span id="statPrec" class="v">0.0%</span></div>
+    </div>
+
+    <section class="panel" aria-label="Simulation controls">
+      <p class="desc">
+        Packet feature observations are separated dynamically by a curved decision boundary.
+        Adjust the threshold to trade off precision vs. recall in real time.
+      </p>
+      <label class="control">
+        <span>Decision Threshold: <strong id="thrVal">0.00</strong></span>
+        <input id="thrSlider" type="range" min="-1.0" max="1.0" step="0.05" value="0.0" />
+      </label>
+      <div class="row">
+        <button id="reseedBtn" type="button" class="btn btn-primary">Resample cloud</button>
+        <button id="pauseBtn" type="button" class="btn">Pause</button>
+        <button id="resetBtn" type="button" class="btn">Reset</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="simulation.js"></script>
+</body>
+</html>
